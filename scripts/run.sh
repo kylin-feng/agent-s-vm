@@ -105,8 +105,8 @@ fi
 
 if [[ "$APP" != "none" ]]; then
   case "$APP" in
-    xterm) xterm -geometry 100x30+80+80 >"$OUT/app.log" 2>&1 & APPPID=$!;;
-    *) "$APP" >"$OUT/app.log" 2>&1 & APPPID=$!;;
+    xterm) ( cd /root && exec xterm -geometry 100x30+80+80 ) >"$OUT/app.log" 2>&1 & APPPID=$!;;
+    *) ( cd /root && exec "$APP" ) >"$OUT/app.log" 2>&1 & APPPID=$!;;
   esac
   for _ in $(seq 1 30); do
     xdotool search --onlyvisible --class XTerm >/dev/null 2>&1 && break

@@ -38,7 +38,7 @@ Agent-S 的 CLI 用 pyautogui 发键鼠事件。只要 DISPLAY 指向 Xvfb，事
 ## 前置条件
 
 - Windows 10/11 + WSL2，装有一个 Ubuntu 发行版（默认 `Ubuntu-22.04`）。
-- 一份 Agent-S 源码（`git clone https://github.com/simular-ai/Agent-S`）。
+- 一份 Agent-S 源码（`setup.sh`/`install.ps1` 会自动克隆，也可手动 `git clone https://github.com/simular-ai/Agent-S`）。
 - 一个能看图的模型 API。默认用阿里云百炼（DashScope）兼容端点：
   - `BAILIAN_API_KEY`（百炼控制台创建）
   - 主模型 `qwen3.5-omni-plus`，定位模型 `qwen3-vl-plus`
@@ -46,16 +46,21 @@ Agent-S 的 CLI 用 pyautogui 发键鼠事件。只要 DISPLAY 指向 Xvfb，事
 
 ## 安装
 
-在 Windows 的 PowerShell 或 Git Bash 里执行（把 `<SKILL>` 换成 skill 所在目录）：
+给新机器或朋友用，一键完成（检查 WSL、克隆 Agent-S、装依赖、提示存 key、可选自检）：
 
-```bash
-wsl -d Ubuntu-22.04 -u root -e bash "<SKILL_WSL>/scripts/setup.sh" "<AGENT_S_REPO_WSL>"
+```powershell
+powershell -ExecutionPolicy Bypass -File "<SKILL>\scripts\install.ps1"
 ```
 
-`<AGENT_S_REPO_WSL>` 是 Agent-S 源码在 WSL 里的路径，例如
-`/mnt/c/Users/you/Agent-S`。脚本会：装 xvfb/openbox/xterm/scrot/xclip/tesseract；把源码复制到 `/root/agent-s-repo`；建 venv `/root/agent-s-venv`；装最小依赖（不装 paddle/paddleocr）；最后导入自检。
+已有源码时加 `-AgentSPath "D:\code\Agent-S"`；不想跑自检加 `-SkipSelfTest`。
 
-重复执行是安全的，会重建副本和 venv。
+只装 WSL 侧（已有源码，或想手动控制克隆位置）：
+
+```bash
+wsl -d Ubuntu-22.04 -u root -e bash "<SKILL_WSL>/scripts/setup.sh" ["<AGENT_S_REPO_WSL>"]
+```
+
+不传路径会把 Agent-S 克隆到 `/root/Agent-S`。脚本会装 xvfb/openbox/xterm/scrot/xclip/tesseract；复制源码到 `/root/agent-s-repo`；建 venv `/root/agent-s-venv`；装最小依赖（不装 paddle/paddleocr）；放置 dconf/zenity 垫片；最后导入自检。重复执行是安全的，会重建副本和 venv。
 
 ## 配置 API key
 
