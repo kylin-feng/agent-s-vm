@@ -53,6 +53,7 @@ Windows 真实桌面（不动）
 | 系统 | Windows 10/11 |
 | 虚拟化 | WSL2 + 一个 Ubuntu 发行版（默认 `Ubuntu-22.04`） |
 | 源码 | Agent-S（一键脚本会自动克隆） |
+| Git | Git for Windows（自动克隆需要；也可手动下载 ZIP 后用 `-AgentSPath` 指定） |
 | 模型 | 一个能看图的 API，默认阿里云百炼（DashScope） |
 | 磁盘 | 首次约 1GB（apt 包 + venv） |
 | 网络 | 能访问 GitHub、PyPI（或配镜像）、模型 API |
